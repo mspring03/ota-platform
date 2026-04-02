@@ -1,0 +1,10 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ota_stay_test
+    username: ota
+    password: ota1234
+  jpa:
+    hibernate:
+      ddl-auto: create
+  flyway:
+    enabled: false

@@ -1,0 +1,45 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ota_stay
+    username: ota
+    password: ota1234
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    open-in-view: false
+  flyway:
+    enabled: false
+
+jwt:
+  secret: my-super-secret-key-for-jwt-token-generation-at-least-256-bits-long
+  access-token-expiry: 3600000
+  refresh-token-expiry: 604800000
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+spring.cloud.openfeign:
+  client:
+    config:
+      default:
+        connect-timeout: 3000
+        read-timeout: 5000
+        retryer: feign.Retryer.Default
+
+supplier:
+  clients:
+    supplier-a:
+      base-url: http://localhost:8089
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,info,prometheus

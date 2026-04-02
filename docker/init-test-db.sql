@@ -1,0 +1,2 @@
+CREATE DATABASE ota_stay_test;
+GRANT ALL PRIVILEGES ON DATABASE ota_stay_test TO ota;
